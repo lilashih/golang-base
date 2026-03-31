@@ -1,0 +1,5 @@
+.env
+/tmp
+!/test/.env
+.gocache
+.gocache_codex
