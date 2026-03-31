@@ -79,7 +79,7 @@ fmt.Println(config.App.Name)
   ```go
   import "gbase/src/core/logger"
 
-  // 寫入一般 log (常見寫法)
+  // 常見寫法
   logger.Log.Println("Server started")
   logger.Log.Printf("user=%s id=%d", username, userID)
   ```

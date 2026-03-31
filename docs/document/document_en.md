@@ -78,6 +78,7 @@ fmt.Println(config.App.Name)
   import "gbase/src/core/logger"
 
   logger.Log.Println("Server started")
+  logger.Log.Printf("user=%s id=%d", username, userID)
   ```
 
 
