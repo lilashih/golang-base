@@ -3,10 +3,10 @@ name: "Github Actions CI"
 on:
   push:
     branches: 
-      - 'master'
+      - '**'
   pull_request:
     branches:
-      - master
+      - '**'
 
 env:
   MATRIX: "{\"os-ubuntu\":[\"ubuntu-latest\"], \"os-windows\":[\"windows-latest\"], \"go\":[\"1.24.0\"]}"
