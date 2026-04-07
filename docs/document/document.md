@@ -40,14 +40,15 @@
 ## ▍環境變數
 所有設定位於 [src/core/config](/src/core/config) ，由 [src/core/config/main.go](/src/core/config/main.go) 自動初始化，並載入 `.env`。  
 
-```go
-import (
-  "fmt"
-  "gbase/src/core/config"
-)
+- 使用範例：
+  ```go
+  import (
+    "fmt"
+    "gbase/src/core/config"
+  )
 
-fmt.Println(config.App.Name)
-```
+  fmt.Println(config.App.Name)
+  ```
 
 ### 常用環境變數 (.env)
 
@@ -67,13 +68,16 @@ fmt.Println(config.App.Name)
 |---|---|---|---|
 | `logger.Log` | 一般系統日誌 | `log-YYYY-MM-DD.log` | `release` 模式僅寫入檔案，其餘模式會同時輸出 `console`。 |
 
-- 產生的日誌檔案路徑：會在專案根目錄的 `storage` 底下自動建立 `log` 目錄（預設為 `./storage/log`），檔名格式為 `log-YYYY-MM-DD.log`。  
-- 特性：  
-  - 每日產生新檔案（含 `UTF-8 BOM`）。
-  - `logger.Log` 實際上為 `*log.Logger`（標準 `library`）的包裝，因此可以直接使用 `log` 的方法與行為：
-    - 可直接使用 `Print/Printf/Println`、`Fatal/Fatalf`、`Panic/Panicf` 等方法。
-    - 預設使用 `flags` `log.LstdFlags | log.Lshortfile`（含時間戳與呼叫來源檔案:行號）。  
+- 產生的日誌檔案路徑：會在專案根目錄的 `storage` 底下自動建立 `log` 目錄（預設為 `./storage/log`）。
+- 檔名格式：`log-YYYY-MM-DD.log`，每日產生新檔案（含 `UTF-8 BOM`）。
+- 特性：
+    - 寫入前自動監測系統日期，跨日就自動換檔。
+    - 移除 `ANSI` 顏色控制碼，確保內容為純文字。
+    - `logger.Log` 實際上為 `*log.Logger`（標準 `library`）的包裝，因此可以直接使用 `log` 的方法與行為：
+        - 可直接使用 `Print/Printf/Println`、`Fatal/Fatalf`、`Panic/Panicf` 等方法。
+        - 預設使用 `flags` `log.LstdFlags | log.Lshortfile`（含時間戳與呼叫來源檔案:行號）。   
   - 實作上使用 `io.MultiWriter` 同時輸出到檔案與 `stdout`（在非 `release` 模式會同時輸出到 `console`）。  
+  - 過期日誌會自動壓縮為 `.gz` 以節省磁碟空間。  
   - 如需改成不同的格式或新增輪替 `rotate` 策略，可於 [src/core/logger](/src/core/logger) 直接修改。  
 - 使用範例： 
   ```go

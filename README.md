@@ -73,3 +73,10 @@
 ```
 env GOOS=darwin GOARCH=amd64 go build -o release/[執行檔名稱]
 ```
+
+
+## ▍測試
+測試檔案攤平放在 ``test`` 目錄下，不要建立子目錄，然後執行
+```
+go test -v ./test/...
+```

@@ -39,14 +39,15 @@
 ## ▍Environment Variables
 All configurations are located in [src/core/config](/src/core/config), initialized automatically by [src/core/config/main.go](/src/core/config/main.go), and loaded from `.env`.
 
-```go
-import (
-  "fmt"
-  "gbase/src/core/config"
-)
+- Example:
+  ```go
+  import (
+    "fmt"
+    "gbase/src/core/config"
+  )
 
-fmt.Println(config.App.Name)
-```
+  fmt.Println(config.App.Name)
+  ```
 
 ### Common Environment Variables (.env)
 
@@ -65,15 +66,16 @@ fmt.Println(config.App.Name)
 |---|---|---|---|
 | `logger.Log` | General system logs | `log-YYYY-MM-DD.log` | In `release` mode, logs are written to file only; otherwise also output to console. |
 
-- Generated log file path: A log directory will be automatically created under storage in the project root (the default is `./storage/log`), and the filename format is `log-YYYY-MM-DD.log`.
+- Generated log path: the application automatically creates the `log` directory under `storage` in the project root (default: `./storage/log`), and the filename format is `log-YYYY-MM-DD.log`.
 - Features:
   - New log file generated daily (with `UTF-8 BOM`).
   - `logger.Log` is actually a wrapper for `*log.Logger` (the standard library), so you can directly use the methods and behaviors of log:
     - You can directly use methods such as `Print/Printf/Println`, `Fatal/Fatalf`, and `Panic/Panicf`.
     - By default, it uses the flags `log.LstdFlags | log.Lshortfile` (includes a timestamp and the calling source file:line number).
-  - The implementation uses `io.MultiWriter` to output to both the file and stdout simultaneously (in `non-release` modes, it outputs to the console as well).
+   - The implementation uses `io.MultiWriter` to output to both the file and stdout simultaneously (in `non-release` modes, it outputs to the console as well).
+  - Expired logs are automatically compressed to `.gz` to save disk space.
   - If you need to change the format or add a log rotate strategy, you can modify it directly in [src/core/logger](/src/core/logger).
-- Usage Example:  
+- Example:  
   ```go
   import "gbase/src/core/logger"
 
@@ -83,12 +85,12 @@ fmt.Println(config.App.Name)
 
 
 ## ▍API Documentation (Swagger)
-Swagger (OpenAPI) docs are generated using Swag.  
+Swagger (OpenAPI) docs are generated using `Swag`.  
 [src/app/route.go](src/app/route.go) mounts Swagger routes in non-`release` mode.
 
 1. Install `swag` CLI (see [gin-swagger](https://github.com/swaggo/gin-swagger) documentation).
 
-2. Write annotations following Swag format (see [Swag README](https://github.com/swaggo/swag/blob/master/README.md) or [OpenAPI spec](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md)).
+2. Write annotations following `Swag` format (see [Swag README](https://github.com/swaggo/swag/blob/master/README.md) or [OpenAPI spec](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md)).
 
 3. Generate docs:
   ```bash

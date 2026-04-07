@@ -9,19 +9,21 @@ import (
 )
 
 var App AppConfig
+var Logger LoggerConfig
 
 type configs struct {
 	*AppConfig
+	*LoggerConfig
 }
 
 func init() {
 	envFile := ".env"
 
-	set(nil, &configs{&App}) // load default value first
+	set(nil, &configs{&App, &Logger}) // load default value first
 
 	// It should still work even if the .env file does not exist
 	if file, err := os.Open(envFile); err == nil {
-		set(file, &configs{&App})
+		set(file, &configs{&App, &Logger})
 		defer file.Close()
 	}
 }

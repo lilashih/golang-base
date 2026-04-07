@@ -19,7 +19,7 @@
     go run main.go
     ```
 
-- Enable hot reload
+- Run hot reload:
     1. Install [Air](https://github.com/cosmtrek/air)
         ```
         go install github.com/air-verse/air@latest
@@ -71,3 +71,9 @@
 env GOOS=darwin GOARCH=amd64 go build -o release/[name]
 ```
 
+
+## ▍Testing
+Place test files directly under the `test` directory (do not create subdirectories), then run:
+```
+go test -v ./test/...
+```
