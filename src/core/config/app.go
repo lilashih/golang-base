@@ -1,8 +1,13 @@
 package config
 
+const (
+	AppName    = "App"
+	AppVersion = "1.0.0"
+)
+
 type AppConfig struct {
-	Name    string `envDefault:"App"`
-	Version string `envDefault:"1.0.0"`
+	Name    string
+	Version string
 	Mode    string `env:"APP_MODE" envDefault:"release"` // release, debug, test
 
 	Port int `env:"APP_PORT" envDefault:"8000"`

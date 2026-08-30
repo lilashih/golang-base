@@ -97,3 +97,32 @@ Swagger (OpenAPI) docs are generated using `Swag`.
   swag init
   ```
 4. Access at `/swagger/index.html` (non-`release` mode only).
+
+
+
+## ▍Build and Packaging
+
+The project uses the native Go compiler to produce executable files. For Windows builds, use [scripts/build.ps1](../../scripts/build.ps1). The script cleans previous build artifacts, reads the application name and version information from `src/core/config/app.go`, and creates `release/app.exe` with Windows file version metadata.
+
+### Windows Build
+Run the following command from the project root in PowerShell:
+
+```powershell
+.\scripts\build.ps1
+```
+
+After the build completes, the artifact is located at `release/app.exe`. On the first run, Go may download the pinned version of the `goversioninfo` tool. To start the packaged application:
+
+```bach
+start /b release\app.exe
+```
+
+### Cross-platform Build
+Use `GOOS` and `GOARCH` to select the target operating system and CPU architecture:
+
+```shell
+GOOS=windows GOARCH=amd64 go build -o release/app.exe
+GOOS=darwin GOARCH=amd64 go build -o release/app
+```
+
+Choose the platform and architecture according to the deployment environment. For production deployments, use `APP_MODE=release`; this disables the Swagger route and writes logs to files only.

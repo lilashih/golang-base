@@ -89,8 +89,6 @@
   ```
 
 
-
-
 ## ▍API 文件生成（Swagger）
 使用 `Swag` 透過註解產生 `OpenAPI` 文件，[src/app/route.go](src/app/route.go) 在非 `release` 模式下會掛載 `Swagger` 路由：
 
@@ -104,3 +102,34 @@
   ```
 
 4. 瀏覽路徑為 `/swagger/index.html`，僅在非 `release` 模式下才能開啟。
+
+
+
+## ▍打包機制
+
+使用 Go 原生編譯產生執行檔，Windows 打包建議使用 [scripts/build.ps1](../../scripts/build.ps1)，腳本會清理舊的打包產物，依照 `src/core/config/app.go` 中的應用程式名稱與版本資訊建立 `release/app.exe`，並寫入 Windows 檔案版本資訊。
+
+### Windows 打包
+請在專案根目錄使用 PowerShell 執行：
+
+```powershell
+.\scripts\build.ps1
+```
+
+打包完成後，產物位於 `release/app.exe`，首次執行時，Go 可能需要下載固定版本的 `goversioninfo` 工具。
+
+啟動打包後的程式：
+
+```bach
+start /b release\app.exe
+```
+
+### 跨平台打包
+可透過 `GOOS` 與 `GOARCH` 指定目標作業系統與 CPU 架構：
+
+```shell
+GOOS=windows GOARCH=amd64 go build -o release/app.exe
+GOOS=darwin GOARCH=amd64 go build -o release/app
+```
+
+請依部署環境選擇正確的平台與架構。正式環境建議使用 `APP_MODE=release`，此模式會關閉 Swagger 路由，並只將日誌寫入檔案。

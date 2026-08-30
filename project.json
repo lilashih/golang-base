@@ -1,0 +1,11 @@
+[
+  {
+    "os": "windows",
+    "title": "Dev",
+    "type": "exe",
+    "key": "air",
+    "start": "start /B air",
+    "stop": "taskkill /IM air.exe /F /T",
+    "install": ""
+  }
+] 

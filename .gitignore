@@ -1,5 +1,11 @@
 .env
 /tmp
 !/test/.env
-.gocache
-.gocache_codex
+/.gocache*
+versioninfo.json
+resource.syso
+*.syso
+.DS_Store
+*.log
+*.tmp
+*.bak
